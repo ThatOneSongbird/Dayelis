@@ -87,12 +87,12 @@ async def schedule():
             await message.add_reaction("👎")
             await message.add_reaction("❓")
 
-@tasks.loop(time=time(hour = 10, minute = 0, tzinfo = CT))
+@tasks.loop(hours=24)
 async def time_since_reset():
     target_channel = bot.get_channel(bot.DAYS_ALIVE_CHANNEL_ID)
     days_alive = (datetime.now(CT) - bot_start_time).days
     if target_channel:
-        if days_alive == 1:
+        if days_alive == 0:
             message = await target_channel.send(
                 f"I have arisen."
             )

@@ -59,7 +59,7 @@ class General(commands.Cog):
         target_channel = self.bot.get_channel(self.bot.DAYS_ALIVE_CHANNEL_ID)
         days_alive = (datetime.now(CT) - self.bot.bot_start_time).days
         if target_channel:
-            if days_alive == 1:
+            if days_alive == 0:
                 message = await target_channel.send(
                     f"I have arisen."
                 )
