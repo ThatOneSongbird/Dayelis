@@ -1,6 +1,7 @@
 import discord
 from discord.ext import commands, tasks
 import logging 
+import logging.handlers
 import re
 from datetime import datetime, timedelta, time
 from itertools import cycle
@@ -50,8 +51,12 @@ else:
     print("[INFO] All required environment variables found. Starting bot...")
     
 # FILE HANDLING SECTION
-handler = logging.FileHandler(filename='discord.log', encoding='utf-8', mode='w')
-logging.basicConfig(level=logging.DEBUG, handlers=[handler])
+log_handler = logging.handlers.TimedRotatingFileHandler(
+    filename="discord.log",
+    when="midnight",
+    backupCount=5, 
+    encoding="utf-8",
+)
 
 # BOT PRESSENCE SECTION
 bot_statuses = cycle([
@@ -142,6 +147,8 @@ async def on_command_error(ctx, error):
         
 #LOAD COGS
 async def main():
+    discord.utils.setup_logging(handler=log_handler, level=logging.INFO)
+    
     async with bot:
         await bot.load_extension("cogs.general_commands")
         await bot.load_extension("cogs.scraping_commands")
